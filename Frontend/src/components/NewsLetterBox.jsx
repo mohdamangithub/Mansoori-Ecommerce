@@ -8,8 +8,7 @@ const NewsLetterBox = () => {
         Subscribe now & get 20% off
       </p>
       <p className="text-gray-400 mt-3">
-        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Natus voluptas
-        mollitia explicabo.
+        Join our newsletter to receive 20% off and get updates on new arrivals, deals, and exclusive offers.
       </p>
       <form onSubmit={onSubmtHandler} className="w-full sm:w-1/2 flex items-center gap-3 mx-auto my-6 border border-gray-200 pl-3">
         <input

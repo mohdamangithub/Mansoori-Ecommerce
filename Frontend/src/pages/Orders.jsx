@@ -46,9 +46,10 @@ const Orders = () => {
   return (
     <div className="border-t border-gray-200 pt-16">
       <div className="text-2xl">
-        <Title text1={"MY"} text2={"ORDERS"} />
-      </div>
+        <Title text1={"MY"} text2={"ORDERS"} />       
+        {orderData.length === 0 && <p className="w-full text-center text-xl mt-10 text-gray-400">No orders yet!</p>}
 
+      </div>
       <div className="">
         {orderData.map((item, index) => (
           <div

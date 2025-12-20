@@ -48,13 +48,12 @@ const registerUser = async (req, res) => {
     // ✅ Step 6: Generate JWT Token
     const token = createToken(user._id);
 
-    res
-      .status(201)
-      .json({
-        success: true,
-        message: "User registered successfully",
-        token,
-      });
+    res.status(201).json({
+      success: true,
+      message: "User registered successfully",
+      token,
+      user: user.name
+    });
   } catch (error) {
     console.log(error);
     res.json({ success: false, message: error.message });
@@ -82,7 +81,7 @@ const loginUser = async (req, res) => {
     // ✅ Step 3: Check user exists or not
     const user = await UserModel.findOne({ email });
     if (!user)
-      return res.json({ success: false, message: "User does'nt exists" });
+      return res.status(404).json({ success: false, message: "User does'nt exists" });
 
     // ✅ Step 4: Password Checked
     const isPasswordMatched = await bcrypt.compare(password, user.password);
@@ -92,29 +91,43 @@ const loginUser = async (req, res) => {
     // ✅ Step 5: Generate JWT Token
     const token = createToken(user._id);
 
-    res
-      .status(200)
-      .json({
-        success: true,
-        message: "User Logged In successfully",
-        token,
-      });
+    res.status(200).json({
+      success: true,
+      message: "User Logged In successfully",
+      token,
+      user: user.name
+    });
   } catch (error) {
     console.log(error);
     res.json({ success: false, message: error.message });
   }
 };
 
+  const getMyProfile = async (req, res) => {
+    const user = await UserModel.findById(req.body.userId)
+
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    res.json({
+      success: true,
+      username: user.name,
+    });
+  };
 
 //Route for Admin Login
 const adminLogin = async (req, res) => {
   try {
     const { email, password } = req.body;
-    if (email === process.env.ADMIN_EMAIL && password === process.env.ADMIN_PASSWORD) {
+    if (
+      email === process.env.ADMIN_EMAIL &&
+      password === process.env.ADMIN_PASSWORD
+    ) {
       const token = jwt.sign(email + password, process.env.JWT_SECRET);
-     res.status(200).json({success: true, token})
-    } else{
-      res.status(400).json({success: false, message: "Invalid Crendentials"})
+      res.status(200).json({ success: true, token });
+    } else {
+      res.status(400).json({ success: false, message: "Invalid Crendentials" });
     }
   } catch (error) {
     console.log(error.message);
@@ -122,4 +135,4 @@ const adminLogin = async (req, res) => {
   }
 };
 
-export { registerUser, loginUser, adminLogin };
+export { registerUser, loginUser, getMyProfile, adminLogin };

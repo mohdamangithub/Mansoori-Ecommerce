@@ -7,30 +7,41 @@ const Login = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const { token, setToken, navigate, backendUrl } = useContext(ShopContext);
+  const { token, setToken, user, setUser, navigate, backendUrl } =
+    useContext(ShopContext);
   const [currentState, setCurrentState] = useState("Login");
 
   const onSubmitHandler = async (e) => {
     e.preventDefault();
     try {
-      if(currentState === "Sign Up"){
-        const {data} = await axios.post(`${backendUrl}/api/user/register`, {name, email, password});
-        if(data.success){
-          setToken(data.token)
-          localStorage.setItem("token", data.token)
+      if (currentState === "Sign Up") {
+        const { data } = await axios.post(`${backendUrl}/api/user/register`, {
+          name,
+          email,
+          password,
+        });
+        if (data.success) {
+          setToken(data.token);
+          setUser(data.user);
+          localStorage.setItem("username", data.user);
+          localStorage.setItem("token", data.token);
         } else {
-          toast.error(data.message)
+          toast.error(data.message);
         }
-
       } else {
-        const {data} = await axios.post(`${backendUrl}/api/user/login`, {email, password});
-        console.log(data)
-        if(data.success){
-          setToken(data.token)
-          localStorage.setItem("token", data.token)
-        } else{
-          setPassword("")
-          toast.error(data.message)
+        const { data } = await axios.post(`${backendUrl}/api/user/login`, {
+          email,
+          password,
+        });
+        console.log(data);
+        if (data.success) {
+          setToken(data.token);
+          setUser(data.user);
+          localStorage.setItem("username", data.user);
+          localStorage.setItem("token", data.token);
+        } else {
+          setPassword("");
+          toast.error(data.message);
         }
       }
     } catch (error) {
@@ -39,13 +50,11 @@ const Login = () => {
     }
   };
 
-  useEffect(()=>{
-    if(token){
-      navigate('/')
+  useEffect(() => {
+    if (token) {
+      navigate("/");
     }
-
-  }, [token])
-
+  }, [token]);
 
   return (
     <form
@@ -62,14 +71,14 @@ const Login = () => {
         <input
           value={name}
           onChange={(e) => setName(e.target.value)}
-          className="w-full px-3 py-2 border border-gray-400 rounded"
+          className="w-full px-3 py-2 border border-gray-400 rounded capitalize"
           type="text"
           placeholder="Name"
           required
         />
       )}
       <input
-        value={email}
+        value={email.toLowerCase()}
         onChange={(e) => setEmail(e.target.value)}
         className="w-full px-3 py-2 border border-gray-400 rounded"
         type="email"
@@ -102,7 +111,10 @@ const Login = () => {
           </p>
         )}
       </div>
-      <button type="Submit" className="bg-black text-white font-light px-8 py-2 mt-4 active:bg-gray-500 cursor-pointer">
+      <button
+        type="Submit"
+        className="bg-black text-white font-light px-8 py-2 mt-4 active:bg-gray-500 cursor-pointer"
+      >
         {currentState === "Login" ? "Sign In" : "Sign Up"}
       </button>
     </form>

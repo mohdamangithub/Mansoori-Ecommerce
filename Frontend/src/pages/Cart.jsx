@@ -31,6 +31,7 @@ const Cart = () => {
     <div className="border-t border-gray-200 pt-14">
       <div className="text-2xl mb-3">
         <Title text1={"YOUR"} text2={"CART"} />
+        {cartData.length === 0 && <p className="w-full text-center text-xl mt-10 text-gray-400">No items in your cart!</p>}
       </div>
       <div>
         {cartData.map((item) => {
@@ -86,7 +87,7 @@ const Cart = () => {
         })}
       </div>
 
-      <div className="flex justify-end my-20">
+{cartData.length === 0 ? "" : <div className="flex justify-end my-20">
         <div className="w-full sm:w-[450px]">
           <CartTotal />
           <div className="w-full text-end">
@@ -98,7 +99,8 @@ const Cart = () => {
             </button>
           </div>
         </div>
-      </div>
+      </div> }
+      
     </div>
   );
 };

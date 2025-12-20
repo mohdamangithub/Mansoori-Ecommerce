@@ -17,6 +17,7 @@ const ShopContextProvider = ({ children }) => {
   const [token, setToken] = useState(
     localStorage.getItem("token") ? localStorage.getItem("token") : ""
   );
+  const [user, setUser] = useState(localStorage.getItem("username") ? localStorage.getItem("username") : "")
 
   const addToCart = async (itemId, size) => {
     let cartData = structuredClone(cartItems);
@@ -133,6 +134,7 @@ useEffect(()=>{
   }
 },[])
 
+
   const value = {
     products,
     currency,
@@ -151,6 +153,8 @@ useEffect(()=>{
     backendUrl,
     token,
     setToken,
+    user,
+    setUser
   };
 
   return <ShopContext.Provider value={value}>{children}</ShopContext.Provider>;
