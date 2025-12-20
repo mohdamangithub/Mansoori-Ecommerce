@@ -16,7 +16,7 @@ const Navbar = ({ inputRef }) => {
     setCartItems,
     navigate,
     user,
-    setUser
+    setUser,
   } = useContext(ShopContext);
   const handleSearchClick = () => {
     navigate("/collection");
@@ -31,11 +31,9 @@ const Navbar = ({ inputRef }) => {
     localStorage.removeItem("token");
     localStorage.removeItem("username");
     setToken("");
-    setUser("")
+    setUser("");
     setCartItems({});
-    
   };
- 
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -80,13 +78,13 @@ const Navbar = ({ inputRef }) => {
           <hr className="hidden w-3/4 border-none h-0.5 bg-gray-700" />
         </NavLink>
         <a
-  href="http://localhost:5174"
-  target="_blank"
-  rel="noopener noreferrer"
-  className="text-sm text-white bg-black hover:bg-gray-600 active:bg-gray-600 transition-all border border-gray-300 px-4 py-1 rounded-full"
->
-  ADMIN PANEL
-</a>
+          href="http://localhost:5174"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-sm text-white bg-black hover:bg-gray-600 active:bg-gray-600 transition-all border border-gray-300 px-4 py-1 rounded-full"
+        >
+          ADMIN PANEL
+        </a>
       </ul>
 
       <div className="flex items-center gap-6">
@@ -239,14 +237,15 @@ const Navbar = ({ inputRef }) => {
             CONTACT
           </NavLink>
           <div className="flex justify-center">
-           <a
-  href="http://localhost:5174"
-  target="_blank"
-  rel="noopener noreferrer"
-  className="absolute bottom-8 left t text-sm text-white text-center bg-black hover:bg-gray-600 active:bg-gray-600 transition-all border border-gray-300 px-8 py-3 rounded-full"
->
-  ADMIN PANEL
-</a></div>
+            <a
+              href={import.meta.env.VITE_ADMIN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="absolute bottom-8 left t text-sm text-white text-center bg-black hover:bg-gray-600 active:bg-gray-600 transition-all border border-gray-300 px-8 py-3 rounded-full"
+            >
+              ADMIN PANEL
+            </a>
+          </div>
         </div>
       </div>
     </div>

@@ -35,7 +35,7 @@ const App = () => {
         rel="noopener noreferrer"
       >
         <img
-          className="fixed right-3  bottom-2 w-16"
+          className="fixed right-3  bottom-3 w-16"
           src={assets.whatsapp_icon}
           alt=""
         />
