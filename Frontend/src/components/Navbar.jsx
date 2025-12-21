@@ -139,7 +139,7 @@ const Navbar = ({ inputRef }) => {
                   }}
                   className="cursor-pointer hover:text-black active:text-black"
                 >
-                  Orders
+                 My Orders
                 </p>
 
                 <p
