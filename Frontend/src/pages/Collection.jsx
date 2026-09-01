@@ -129,18 +129,24 @@ const Collection = () => {
           </select>
         </div>
 
-        {/* Products Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
-          {filteredProducts.map((item) => (
-            <ProductItem
-              key={item._id}
-              id={item._id}
-              image={item.image}
-              name={item.name}
-              price={item.price}
-            />
-          ))}
-        </div>
+     {/* Products Grid */}
+{products.length === 0 ? (
+  <div className="flex justify-center items-center py-20">
+    <div className="w-10 h-10 border-4 border-gray-300 border-t-black rounded-full animate-spin"></div>
+  </div>
+) : (
+  <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+    {filteredProducts.map((item) => (
+      <ProductItem
+        key={item._id}
+        id={item._id}
+        image={item.image}
+        name={item.name}
+        price={item.price}
+      />
+    ))}
+  </div>
+)}
       </main>
     </div>
   );
